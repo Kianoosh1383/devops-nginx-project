@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: my-website
+    ports:
+      - "8080:80"
+    volumes:
+      - ./website:/usr/share/nginx/html:ro
+    restart : unless-stopped
+
+
