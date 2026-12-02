@@ -40,3 +40,23 @@ jobs:
           tags: |
             ghcr.io/kianoosh1383/devops-nginx-project:latest
             ghcr.io/kianoosh1383/devops-nginx-project:${{ github.sha }}
+            - name: Trigger Deployment
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          curl --fail-with-body --request POST \
+            --url https://api.github.com/repos/Kianoosh1383/runner-deploy-lab/actions/workflows/deploy.yml/dispatches \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2026-03-10" \
+            --data '{"ref":"main"}'
+
+          echo "Deployment workflow triggered successfully!"
+
+
+
+
+
+
+
+      
