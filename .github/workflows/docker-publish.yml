@@ -53,7 +53,7 @@ jobs:
 
           echo "Deployment workflow triggered successfully!"
 
-     - name: Trigger Deployment
+      - name: Trigger Deployment
         env:
           GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
         run: |
@@ -65,9 +65,5 @@ jobs:
             --data '{"ref":"main"}'
 
           echo "Deployment workflow triggered successfully!"
-
-
-
-
 
       
