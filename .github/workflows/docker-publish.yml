@@ -44,12 +44,14 @@ jobs:
       - name: Trigger Deployment
         env:
           GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          IMAGE_TAG : ${{ github.sha }}
         run: |
           curl --fail-with-body --request POST \
             --url https://api.github.com/repos/Kianoosh1383/runner-deploy-lab/actions/workflows/deploy.yml/dispatches \
             --header "Accept: application/vnd.github+json" \
             --header "Authorization: Bearer $GH_TOKEN" \
             --header "X-GitHub-Api-Version: 2022-11-28" \
-            --data '{"ref":"main"}'
+            --data "{\"ref\":\"main\",\"inputs\":{\"image_tag\":\"${IMAGE_TAG}\"}}"
+
 
           echo "Deployment workflow triggered successfully!"
